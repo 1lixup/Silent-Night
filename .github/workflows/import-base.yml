@@ -20,7 +20,7 @@ jobs:
 
       - name: Incorporar archivos del juego
         run: |
-          rsync -a --delete --exclude='.git' --exclude='.github/' /tmp/horror-base/ ./
+          rsync -a --delete --exclude='.git' --exclude='.github/' --exclude='*.exe' --exclude='*.pck' /tmp/horror-base/ ./
           printf '%s\n' \
             '# Silent Night' \
             '' \

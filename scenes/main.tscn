@@ -1,0 +1,60 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+
+[sub_resource type="Environment" id="Environment_school"]
+background_mode = 1
+background_color = Color(0.012, 0.016, 0.022, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.28, 0.31, 0.36, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 2
+
+[node name="SilentNight" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_school")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.9, -0.4, 0)
+light_color = Color(0.48, 0.52, 0.62, 1)
+light_energy = 0.18
+shadow_enabled = true
+
+[node name="Hallway" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="Hallway"]
+position = Vector3(0, -0.15, -10)
+size = Vector3(5, 0.3, 24)
+use_collision = true
+
+[node name="LeftWall" type="CSGBox3D" parent="Hallway"]
+position = Vector3(-2.65, 1.5, -10)
+size = Vector3(0.3, 3, 24)
+use_collision = true
+
+[node name="RightWall" type="CSGBox3D" parent="Hallway"]
+position = Vector3(2.65, 1.5, -10)
+size = Vector3(0.3, 3, 24)
+use_collision = true
+
+[node name="Ceiling" type="CSGBox3D" parent="Hallway"]
+position = Vector3(0, 3.1, -10)
+size = Vector3(5, 0.2, 24)
+use_collision = true
+
+[node name="EndWall" type="CSGBox3D" parent="Hallway"]
+position = Vector3(0, 1.5, -22)
+size = Vector3(5, 3, 0.3)
+use_collision = true
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 0.2, 0)
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+position = Vector3(0, 0.9, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+position = Vector3(0, 1.55, 0)
+current = true

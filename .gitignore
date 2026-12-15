@@ -1,4 +1,6 @@
+# Godot 4+ specific ignores
 .godot/
-.export/
-*.tmp
-.DS_Store
+/android/
+.docs
+/env
+.env

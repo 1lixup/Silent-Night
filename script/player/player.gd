@@ -53,11 +53,20 @@ func _input(event: InputEvent) -> void:
 	if not controls_enabled:
 		return
 	if event is InputEventMouseMotion:
-		var look_delta: Vector2 = event.relative * sensitivity
-		rotate_y(deg_to_rad(-look_delta.x))
-		visuals.rotate_y(deg_to_rad(look_delta.x))
-		look_pitch = clamp(look_pitch + deg_to_rad(-look_delta.y), MIN_LOOK_ANGLE, MAX_LOOK_ANGLE)
-		camera_mount.rotation.x = look_pitch
+		_apply_look(event.relative)
+	elif event is InputEventScreenDrag:
+		# Reserve the left side for the movement joystick; drag on the right to look.
+		var screen_width := get_viewport().get_visible_rect().size.x
+		if event.position.x >= screen_width * 0.38:
+			_apply_look(event.relative)
+
+
+func _apply_look(relative_motion: Vector2) -> void:
+	var look_delta: Vector2 = relative_motion * sensitivity
+	rotate_y(deg_to_rad(-look_delta.x))
+	visuals.rotate_y(deg_to_rad(look_delta.x))
+	look_pitch = clamp(look_pitch + deg_to_rad(-look_delta.y), MIN_LOOK_ANGLE, MAX_LOOK_ANGLE)
+	camera_mount.rotation.x = look_pitch
 
 func _physics_process(delta: float) -> void:
 	fps_label.text = "FPS: %d" % Engine.get_frames_per_second()

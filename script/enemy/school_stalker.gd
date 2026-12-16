@@ -1,11 +1,12 @@
 extends CharacterBody3D
 
-@export var move_speed := 1.35
-@export var notice_distance := 17.0
+@export var move_speed := 1.15
+@export var notice_distance := 12.0
 @export var attack_distance := 1.35
+@export var grace_period := 35.0
 var target: Node3D
 var attack_cooldown := 0.0
-var body_mesh: MeshInstance3D
+var elapsed := 0.0
 
 func _ready() -> void:
 	add_to_group("school_stalker")
@@ -15,6 +16,7 @@ func _ready() -> void:
 		target = player
 
 func _physics_process(delta: float) -> void:
+	elapsed += delta
 	if target == null or not is_instance_valid(target):
 		var found: Node = get_tree().get_first_node_in_group("player")
 		if found is Node3D:
@@ -23,7 +25,7 @@ func _physics_process(delta: float) -> void:
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	var offset := target.global_position - global_position
 	offset.y = 0.0
-	if offset.length() < notice_distance and offset.length() > attack_distance:
+	if elapsed >= grace_period and offset.length() < notice_distance and offset.length() > attack_distance:
 		var direction := offset.normalized()
 		velocity.x = direction.x * move_speed
 		velocity.z = direction.z * move_speed
@@ -34,7 +36,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	move_and_slide()
-	if offset.length() <= attack_distance and attack_cooldown <= 0.0:
+	if elapsed >= grace_period and offset.length() <= attack_distance and attack_cooldown <= 0.0:
 		attack_cooldown = 2.5
 		if target.has_method("start_jumpscare"):
 			target.start_jumpscare(self)

@@ -55,7 +55,8 @@ func _create_item_slot(item: Dictionary) -> PanelContainer:
 	content.add_child(icon)
 
 	var label := Label.new()
-	label.text = str(item.get("name", "Item")).capitalize()
+	var item_name := str(item.get("name", "Item"))
+	label.text = "Llave" if item_name == "key" else item_name.capitalize()
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.modulate = Color(0.92, 0.84, 0.68, 1)

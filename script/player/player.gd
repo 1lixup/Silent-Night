@@ -71,7 +71,7 @@ func _apply_look(relative_motion: Vector2) -> void:
 	camera_mount.rotation.x = look_pitch
 
 func _physics_process(delta: float) -> void:
-	fps_label.text = "FPS: %d" % Engine.get_frames_per_second()
+	fps_label.hide()
 
 	is_running = Input.is_action_pressed("run")
 	var speed := RUN_SPEED if is_running else WALKING_SPEED

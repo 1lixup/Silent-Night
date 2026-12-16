@@ -8,6 +8,7 @@ func _ready() -> void:
 	_add_action_button("CORRER", "run", -112, -198)
 	_add_action_button("LINTERNA", "flash", -112, -126)
 	_add_inventory_button()
+	_add_crouch_button()
 
 func _make_button(caption: String, top: float) -> Button:
 	var button := Button.new()
@@ -40,6 +41,35 @@ func _add_action_button(caption: String, action_name: String, _left: float, top:
 	var button := _make_button(caption, top)
 	button.button_down.connect(func(): Input.action_press(action_name))
 	button.button_up.connect(func(): Input.action_release(action_name))
+
+func _add_crouch_button() -> void:
+	var button := Button.new()
+	button.text = "AGACHAR"
+	button.anchor_left = 0.0
+	button.anchor_right = 0.0
+	button.anchor_top = 0.0
+	button.anchor_bottom = 0.0
+	button.offset_left = 26.0
+	button.offset_top = 22.0
+	button.offset_right = 142.0
+	button.offset_bottom = 76.0
+	button.add_theme_font_size_override("font_size", 15)
+	button.add_theme_color_override("font_color", Color(0.94, 0.93, 0.90))
+	var panel := StyleBoxFlat.new()
+	panel.bg_color = Color(0.025, 0.025, 0.028, 0.72)
+	panel.border_color = Color(0.82, 0.82, 0.80, 0.9)
+	panel.set_border_width_all(2)
+	panel.set_corner_radius_all(10)
+	button.add_theme_stylebox_override("normal", panel)
+	button.add_theme_stylebox_override("hover", panel)
+	button.add_theme_stylebox_override("pressed", panel)
+	button.pressed.connect(func():
+		var player := get_tree().get_first_node_in_group("player")
+		if player != null and player.has_method("set_crouching"):
+			player.call("set_crouching", not bool(player.get("crouching")))
+			button.text = "LEVANTAR" if bool(player.get("crouching")) else "AGACHAR"
+	)
+	add_child(button)
 
 func _add_inventory_button() -> void:
 	var button := _make_button("MOCHILA", -54.0)

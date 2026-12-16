@@ -34,6 +34,16 @@ var base_camera_position: Vector3
 var bob_time := 0.0
 var is_running := false
 var look_pitch := 0.0
+var virtual_move := Vector2.ZERO
+var joystick_touch_index := -1
+var look_touch_index := -1
+var crouching := false
+var normal_camera_y := 0.0
+var interaction_tap := false
+var touch_hud: CanvasLayer
+var joystick_base: Panel
+var joystick_knob: Panel
+var crouch_button: Button
 
 
 func _ready() -> void:
@@ -47,19 +57,115 @@ func _ready() -> void:
 	key_text.hide()
 	game_over_menu.hide()
 	restart_button.pressed.connect(_on_restart_button_pressed)
+	normal_camera_y = camera_mount.position.y
+	_create_touch_controls()
 
 
+
+
+func _create_touch_controls() -> void:
+	touch_hud = CanvasLayer.new()
+	touch_hud.layer = 20
+	add_child(touch_hud)
+	joystick_base = Panel.new()
+	joystick_base.anchor_left = 0.0
+	joystick_base.anchor_top = 1.0
+	joystick_base.anchor_right = 0.0
+	joystick_base.anchor_bottom = 1.0
+	joystick_base.offset_left = 34
+	joystick_base.offset_top = -174
+	joystick_base.offset_right = 174
+	joystick_base.offset_bottom = -34
+	joystick_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	joystick_base.add_theme_stylebox_override("panel", _circle_style(Color(0.08, 0.08, 0.08, 0.45), Color(0.9, 0.9, 0.9, 0.85)))
+	touch_hud.add_child(joystick_base)
+	joystick_knob = Panel.new()
+	joystick_knob.position = Vector2(43, 43)
+	joystick_knob.size = Vector2(54, 54)
+	joystick_knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	joystick_knob.add_theme_stylebox_override("panel", _circle_style(Color(0.96, 0.96, 0.96, 0.95), Color(0.05, 0.05, 0.05, 0.9)))
+	joystick_base.add_child(joystick_knob)
+	crouch_button = _touch_button("AGACHAR", Vector2(26, 26), Vector2(124, 48), false)
+	crouch_button.pressed.connect(_toggle_crouch)
+	var light_button := _touch_button("LINTERNA", Vector2(-150, -184), Vector2(124, 48), true)
+	light_button.pressed.connect(_toggle_flashlight)
+	var use_button := _touch_button("USAR", Vector2(-150, -120), Vector2(124, 58), true)
+	use_button.pressed.connect(func(): interaction_tap = true)
+
+func _circle_style(fill: Color, outline: Color) -> StyleBoxFlat:
+	var box := StyleBoxFlat.new()
+	box.bg_color = fill
+	box.border_color = outline
+	box.set_border_width_all(3)
+	box.set_corner_radius_all(70)
+	return box
+
+func _touch_button(caption: String, offset: Vector2, dimensions: Vector2, right_side: bool) -> Button:
+	var button := Button.new()
+	button.text = caption
+	button.size = dimensions
+	button.anchor_left = 1.0 if right_side else 0.0
+	button.anchor_right = 1.0 if right_side else 0.0
+	button.anchor_top = 1.0 if right_side else 0.0
+	button.anchor_bottom = 1.0 if right_side else 0.0
+	button.offset_left = offset.x
+	button.offset_top = offset.y
+	button.offset_right = offset.x + dimensions.x
+	button.offset_bottom = offset.y + dimensions.y
+	button.add_theme_font_size_override("font_size", 15)
+	button.add_theme_color_override("font_color", Color.WHITE)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.02, 0.02, 0.02, 0.62)
+	style.border_color = Color(0.9, 0.9, 0.9, 0.85)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(9)
+	button.add_theme_stylebox_override("normal", style)
+	button.add_theme_stylebox_override("hover", style)
+	button.add_theme_stylebox_override("pressed", style)
+	touch_hud.add_child(button)
+	return button
+
+func _toggle_crouch() -> void:
+	crouching = !crouching
+	camera_mount.position.y = normal_camera_y - (0.42 if crouching else 0.0)
+	crouch_button.text = "LEVANTAR" if crouching else "AGACHAR"
+
+func _toggle_flashlight() -> void:
+	FLASH_BY_DEFAULT = !FLASH_BY_DEFAULT
+	_set_flashlight_visible(FLASH_BY_DEFAULT)
+
+func _update_virtual_joystick(screen_position: Vector2) -> void:
+	var center := joystick_base.global_position + joystick_base.size * 0.5
+	var offset := screen_position - center
+	if offset.length() > 48.0:
+		offset = offset.normalized() * 48.0
+	virtual_move = offset / 48.0
+	joystick_knob.position = Vector2(43, 43) + offset
 
 func _input(event: InputEvent) -> void:
 	if not controls_enabled:
 		return
 	if event is InputEventMouseMotion:
 		_apply_look(event.relative)
-	elif event is InputEventScreenDrag:
-		# Reserve the left side for the movement joystick; drag on the right to look.
+	elif event is InputEventScreenTouch:
 		var screen_size := get_viewport().get_visible_rect().size
-		var on_action_buttons := event.position.x > screen_size.x - 130.0 and event.position.y > screen_size.y - 410.0
-		if event.position.x >= screen_size.x * 0.38 and not on_action_buttons:
+		if event.pressed:
+			if event.position.x < screen_size.x * 0.38 and event.position.y > screen_size.y * 0.52 and joystick_touch_index == -1:
+				joystick_touch_index = event.index
+				_update_virtual_joystick(event.position)
+			elif event.position.x >= screen_size.x * 0.38 and event.position.y < screen_size.y - 205.0:
+				look_touch_index = event.index
+		else:
+			if event.index == joystick_touch_index:
+				joystick_touch_index = -1
+				virtual_move = Vector2.ZERO
+				joystick_knob.position = Vector2(43, 43)
+			elif event.index == look_touch_index:
+				look_touch_index = -1
+	elif event is InputEventScreenDrag:
+		if event.index == joystick_touch_index:
+			_update_virtual_joystick(event.position)
+		elif event.index == look_touch_index:
 			_apply_look(event.relative)
 
 
@@ -89,10 +195,11 @@ func _physics_process(delta: float) -> void:
 		
 	# flash light logique 
 	if Input.is_action_just_pressed("flash"):
-		FLASH_BY_DEFAULT = !FLASH_BY_DEFAULT
-		_set_flashlight_visible(FLASH_BY_DEFAULT)
+		_toggle_flashlight()
 		
 	var input_dir := Input.get_vector("right", "left", "forward", "back")
+	if joystick_touch_index != -1:
+		input_dir = virtual_move
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
 		_play_movement_animation()
@@ -164,11 +271,13 @@ func _handle_interaction() -> void:
 	if collider.has_method("interact"):
 		key_text.text = str(collider.call("get_interaction_prompt")) if collider.has_method("get_interaction_prompt") else "TOCÁ RECOGER / INTERACTUAR"
 		key_text.show()
-		if Input.is_action_just_pressed("interact"):
+		if Input.is_action_just_pressed("interact") or interaction_tap:
 			collider.interact()
 	else:
 		key_text.hide()
 
+
+	interaction_tap = false
 
 func _is_inventory_open() -> bool:
 	var inventory := get_tree().get_first_node_in_group("inventory_ui") as CanvasLayer

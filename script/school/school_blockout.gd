@@ -16,6 +16,7 @@ func _ready() -> void:
 	trim_material = _material(Color(0.075, 0.08, 0.085))
 	_build_floor(Vector3(0, -0.2, 0), FLOOR_SIZE)
 	_build_floor(Vector3(0, SECOND_Y, 0), FLOOR_SIZE)
+	_build_ceilings()
 	_build_outer_shell()
 	_build_corridor_walls(0.0)
 	_build_corridor_walls(SECOND_Y)
@@ -60,6 +61,15 @@ func _box(parent: Node3D, name: String, pos: Vector3, size: Vector3, mat: Materi
 func _build_floor(pos: Vector3, size: Vector3) -> void:
 	_box(self, "Concrete floor", pos, size, floor_material)
 
+func _build_ceilings() -> void:
+	var ceiling := _material(Color(0.075, 0.078, 0.08))
+	_prop("First floor ceiling", Vector3(0, 3.28, 0), Vector3(23.6, 0.18, 35.6), ceiling)
+	_prop("Upper floor ceiling", Vector3(0, 7.28, 0), Vector3(23.6, 0.18, 35.6), ceiling)
+	var lamp_material := _material(Color(0.48, 0.43, 0.32))
+	for level in [0.0, SECOND_Y]:
+		for z in [-12.0, -4.0, 4.0, 12.0]:
+			_prop("Old ceiling light fixture", Vector3(0, level + 3.12, z), Vector3(1.5, 0.05, 0.35), lamp_material)
+
 func _wall(pos: Vector3, size: Vector3) -> void:
 	_box(self, "Plaster wall", pos, size, wall_material)
 
@@ -72,9 +82,10 @@ func _build_outer_shell() -> void:
 
 func _build_corridor_walls(level: float) -> void:
 	var y := level + 1.4
-	# Long central corridor with openings at both ends.
-	_wall(Vector3(-4.4, y, 0), Vector3(0.22, 2.8, 31))
-	_wall(Vector3(4.4, y, 0), Vector3(0.22, 2.8, 31))
+	# Broken corridor partitions leave door-sized openings into classrooms.
+	for side in [-1.0, 1.0]:
+		for z in [-16.0, -12.0, -8.0, -4.0, 0.0, 4.0, 8.0, 12.0, 16.0]:
+			_wall(Vector3(side * 4.4, y, z), Vector3(0.22, 2.8, 3.0))
 	# Cross walls create recognizable classroom wings.
 	for z in [-12.0, -4.0, 4.0, 12.0]:
 		_wall(Vector3(-8.2, y, z), Vector3(7.6, 2.8, 0.22))
@@ -209,8 +220,8 @@ func _build_corridor_lighting() -> void:
 			lamp.name = "Flickering corridor light"
 			lamp.position = Vector3(0.0, level + 2.75, z)
 			lamp.light_color = Color(0.78, 0.82, 0.76)
-			lamp.light_energy = 0.85
-			lamp.omni_range = 8.0
+			lamp.light_energy = 0.48
+			lamp.omni_range = 7.0
 			lamp.omni_attenuation = 1.6
 			lamp.shadow_enabled = false
 			add_child(lamp)

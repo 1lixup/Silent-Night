@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 func _ready() -> void:
-	_add_action_button("LIN TERNA", "flash", -112, -198)
+	_add_action_button("LINTERNA", "flash", -112, -198)
 	_add_inventory_button()
 
 func _make_button(caption: String, top: float) -> Button:

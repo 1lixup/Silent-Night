@@ -26,6 +26,22 @@ jobs:
       - name: Verify Godot
         run: godot --version
 
+      - name: Prepare dark school photo app icon
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          mkdir -p assets/icon
+          curl -L --fail --silent --show-error \\
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Abandoned_School_(45542005632).jpg?width=1200" \\
+            -o /tmp/school-icon-source.jpg
+          convert /tmp/school-icon-source.jpg \\
+            -gravity center -crop 1:1 +repage -resize 512x512^ -extent 512x512 \\
+            -brightness-contrast -35x-8 \\
+            -font DejaVu-Sans-Bold -gravity south -pointsize 55 -fill '#eeeeeb' \\
+            -annotate +0+94 'SILENT' \\
+            -pointsize 58 -fill '#b20d19' -annotate +0+28 'NIGHT' \\
+            assets/icon/silent-night-icon.png
+
       - name: Import project resources
         run: godot --headless --editor --path . --quit
 

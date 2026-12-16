@@ -112,8 +112,10 @@ func _build_corridor_walls(level: float) -> void:
 			_wall(Vector3(side * 4.4, y, z), Vector3(0.22, 2.8, 3.0))
 	# Cross walls create recognizable classroom wings.
 	for z in [-12.0, -4.0, 4.0, 12.0]:
-		_wall(Vector3(-8.2, y, z), Vector3(7.6, 2.8, 0.22))
-		_wall(Vector3(8.2, y, z), Vector3(7.6, 2.8, 0.22))
+		for side in [-1.0, 1.0]:
+			# Leave a doorway into each classroom wing.
+			_wall(Vector3(side * 6.0, y, z), Vector3(3.2, 2.8, 0.22))
+			_wall(Vector3(side * 10.0, y, z), Vector3(3.2, 2.8, 0.22))
 
 func _build_room_partitions(level: float) -> void:
 	var y := level + 1.4

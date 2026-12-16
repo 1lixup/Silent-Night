@@ -21,6 +21,12 @@ func _ready() -> void:
 	_build_corridor_walls(SECOND_Y)
 	_build_room_partitions(0.0)
 	_build_room_partitions(SECOND_Y)
+	_build_classrooms(0.0)
+	_build_classrooms(SECOND_Y)
+	_build_office()
+	_build_cafeteria()
+	_build_bathrooms()
+	_build_gym()
 	_build_stairs()
 	_build_signs()
 	call_deferred("_configure_school_navigation")
@@ -102,6 +108,74 @@ func _add_sign(label_text: String, pos: Vector3) -> void:
 	label.modulate = Color(0.72, 0.74, 0.72)
 	label.outline_size = 6
 	add_child(label)
+
+
+func _prop(name: String, pos: Vector3, size: Vector3, mat: Material) -> void:
+	_box(self, name, pos, size, mat, false)
+
+func _build_classrooms(level: float) -> void:
+	var wood := _material(Color(0.30, 0.22, 0.15))
+	var dark_wood := _material(Color(0.16, 0.13, 0.11))
+	var board := _material(Color(0.055, 0.10, 0.085))
+	for side in [-1.0, 1.0]:
+		for room_z in [-8.0, 0.0, 8.0]:
+			var center_x := side * 8.1
+			var board_x := side * 10.9
+			_prop("Classroom blackboard", Vector3(board_x, level + 1.75, room_z - 2.9), Vector3(0.12, 1.25, 3.4), board)
+			for row in range(2):
+				for column in range(3):
+					var desk_x := center_x + side * (float(column) - 1.0) * 1.05
+					var desk_z := room_z + float(row) * 1.5 - 0.1
+					_prop("Student desk", Vector3(desk_x, level + 0.78, desk_z), Vector3(0.78, 0.14, 0.58), wood)
+					_prop("Desk legs", Vector3(desk_x, level + 0.43, desk_z), Vector3(0.07, 0.62, 0.07), dark_wood)
+					_prop("Student chair", Vector3(desk_x, level + 0.48, desk_z + 0.48), Vector3(0.48, 0.12, 0.42), dark_wood)
+			_prop("Teacher desk", Vector3(center_x, level + 0.78, room_z - 2.0), Vector3(1.35, 0.16, 0.72), dark_wood)
+
+func _build_office() -> void:
+	var wood := _material(Color(0.22, 0.16, 0.12))
+	var metal := _material(Color(0.20, 0.21, 0.21))
+	_prop("Office desk", Vector3(-8.2, 0.78, -16.2), Vector3(2.2, 0.16, 0.9), wood)
+	_prop("Office desk pedestal", Vector3(-8.9, 0.42, -16.2), Vector3(0.42, 0.62, 0.72), metal)
+	_prop("Office filing cabinet", Vector3(-10.7, 0.95, -16.5), Vector3(0.65, 1.8, 0.72), metal)
+	_prop("Office chair", Vector3(-8.2, 0.55, -17.1), Vector3(0.58, 0.9, 0.58), darken(wood))
+
+func darken(source: Material) -> Material:
+	var result := StandardMaterial3D.new()
+	if source is StandardMaterial3D:
+		result.albedo_color = (source as StandardMaterial3D).albedo_color.darkened(0.35)
+	return result
+
+func _build_cafeteria() -> void:
+	var wood := _material(Color(0.28, 0.23, 0.17))
+	var legs := _material(Color(0.12, 0.13, 0.13))
+	for row in range(3):
+		for column in range(2):
+			var x := 7.0 + float(column) * 2.6
+			var z := 13.0 + float(row) * 1.55
+			_prop("Cafeteria table", Vector3(x, 0.82, z), Vector3(1.9, 0.16, 0.82), wood)
+			_prop("Cafeteria table legs", Vector3(x, 0.42, z), Vector3(1.65, 0.65, 0.08), legs)
+			for side in [-1.0, 1.0]:
+				_prop("Cafeteria bench", Vector3(x, 0.48, z + side * 0.65), Vector3(1.75, 0.14, 0.28), wood)
+
+func _build_bathrooms() -> void:
+	var tile := _material(Color(0.34, 0.35, 0.34))
+	var porcelain := _material(Color(0.48, 0.49, 0.46))
+	for side in [-1.0, 1.0]:
+		var x := side * 8.0
+		_prop("Bathroom sink", Vector3(x, 4.88, -16.0), Vector3(1.5, 0.18, 0.55), porcelain)
+		for stall in range(2):
+			var z := -14.2 + float(stall) * 1.35
+			_prop("Bathroom cubicle divider", Vector3(x + side * 1.0, 5.0, z), Vector3(0.10, 1.8, 1.1), tile)
+			_prop("Bathroom toilet", Vector3(x - side * 0.2, 4.48, z), Vector3(0.48, 0.45, 0.62), porcelain)
+
+func _build_gym() -> void:
+	var line := _material(Color(0.62, 0.58, 0.46))
+	var wood := _material(Color(0.25, 0.20, 0.15))
+	# A worn court marking and a simple basketball hoop on the upper floor.
+	_prop("Gym court center line", Vector3(8.0, 4.015, 7.0), Vector3(0.08, 0.025, 12.0), line)
+	_prop("Gym court center circle", Vector3(8.0, 4.025, 7.0), Vector3(3.0, 0.025, 0.08), line)
+	_prop("Gym hoop backboard", Vector3(8.0, 7.0, 13.6), Vector3(1.5, 0.9, 0.12), wood)
+	_prop("Gym hoop support", Vector3(8.0, 5.8, 13.8), Vector3(0.12, 2.4, 0.12), wood)
 
 func _configure_school_navigation() -> void:
 	# The old navigation mesh belonged to the abandoned house. Rebuild it

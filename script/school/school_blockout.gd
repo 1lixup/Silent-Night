@@ -102,9 +102,9 @@ func _build_room_partitions(level: float) -> void:
 
 func _build_stairs() -> void:
 	# Simple broad stair run beside the central hall.
-	for i in range(10):
-		var step := Vector3(2.8, 0.22 + i * 0.38, 0.75)
-		var pos := Vector3(8.0, -0.05 + i * 0.38, 7.0 - i * 0.72)
+	for i in range(12):
+		var step := Vector3(2.8, 0.34, 0.75)
+		var pos := Vector3(8.0, 0.17 + i * 0.32, 7.0 - i * 0.72)
 		_box(self, "Stair step %02d" % i, pos, step, trim_material)
 
 func _build_signs() -> void:

@@ -1,5 +1,9 @@
 extends CanvasLayer
 
+const CONTROL_TEXT := Color(0.94, 0.93, 0.90)
+const CONTROL_BORDER := Color(0.62, 0.62, 0.59, 0.88)
+const CONTROL_FILL := Color(0.025, 0.026, 0.029, 0.76)
+
 func _ready() -> void:
 	_add_objective_label()
 	Inventory.changed.connect(_update_objective)
@@ -17,30 +21,41 @@ func _make_button(caption: String, top: float) -> Button:
 	button.anchor_right = 1.0
 	button.anchor_top = 1.0
 	button.anchor_bottom = 1.0
-	button.offset_left = -124.0
-	button.offset_right = -18.0
+	button.offset_left = -132.0
+	button.offset_right = -22.0
 	button.offset_top = top
-	button.offset_bottom = top + 56.0
+	button.offset_bottom = top + 58.0
 	button.add_theme_font_size_override("font_size", 13)
-	button.add_theme_color_override("font_color", Color(0.91, 0.90, 0.86))
+	button.add_theme_color_override("font_color", CONTROL_TEXT)
 	button.add_theme_color_override("font_hover_color", Color.WHITE)
-	var panel := StyleBoxFlat.new()
-	panel.bg_color = Color(0.025, 0.025, 0.028, 0.88)
-	panel.border_color = Color(0.42, 0.055, 0.07, 0.95)
-	panel.set_border_width_all(1)
-	panel.set_corner_radius_all(4)
-	panel.content_margin_left = 5
-	panel.content_margin_right = 5
-	button.add_theme_stylebox_override("normal", panel)
-	button.add_theme_stylebox_override("hover", panel)
-	button.add_theme_stylebox_override("pressed", panel)
+	button.add_theme_color_override("font_pressed_color", Color(1.0, 0.82, 0.78))
+	var normal := _control_style(CONTROL_FILL, CONTROL_BORDER, 15)
+	var pressed := _control_style(Color(0.18, 0.035, 0.04, 0.88), Color(0.82, 0.22, 0.22, 0.98), 15)
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", normal)
+	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	add_child(button)
 	return button
+
+func _control_style(fill: Color, outline: Color, radius: int) -> StyleBoxFlat:
+	var panel := StyleBoxFlat.new()
+	panel.bg_color = fill
+	panel.border_color = outline
+	panel.set_border_width_all(2)
+	panel.set_corner_radius_all(radius)
+	panel.content_margin_left = 5
+	panel.content_margin_right = 5
+	return panel
 
 func _add_action_button(caption: String, action_name: String, _left: float, top: float) -> void:
 	var button := _make_button(caption, top)
 	button.button_down.connect(func(): Input.action_press(action_name))
 	button.button_up.connect(func(): Input.action_release(action_name))
+	button.tree_exiting.connect(func():
+		if Input.is_action_pressed(action_name):
+			Input.action_release(action_name)
+	)
 
 func _add_crouch_button() -> void:
 	var button := Button.new()
@@ -49,20 +64,18 @@ func _add_crouch_button() -> void:
 	button.anchor_right = 0.0
 	button.anchor_top = 0.0
 	button.anchor_bottom = 0.0
-	button.offset_left = 26.0
-	button.offset_top = 22.0
+	button.offset_left = 28.0
+	button.offset_top = 24.0
 	button.offset_right = 142.0
-	button.offset_bottom = 76.0
-	button.add_theme_font_size_override("font_size", 15)
-	button.add_theme_color_override("font_color", Color(0.94, 0.93, 0.90))
-	var panel := StyleBoxFlat.new()
-	panel.bg_color = Color(0.025, 0.025, 0.028, 0.72)
-	panel.border_color = Color(0.82, 0.82, 0.80, 0.9)
-	panel.set_border_width_all(2)
-	panel.set_corner_radius_all(10)
-	button.add_theme_stylebox_override("normal", panel)
-	button.add_theme_stylebox_override("hover", panel)
-	button.add_theme_stylebox_override("pressed", panel)
+	button.offset_bottom = 78.0
+	button.add_theme_font_size_override("font_size", 14)
+	button.add_theme_color_override("font_color", CONTROL_TEXT)
+	var normal := _control_style(CONTROL_FILL, CONTROL_BORDER, 15)
+	var pressed := _control_style(Color(0.18, 0.035, 0.04, 0.88), Color(0.82, 0.22, 0.22, 0.98), 15)
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", normal)
+	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	button.pressed.connect(func():
 		var player := get_tree().get_first_node_in_group("player")
 		if player != null and player.has_method("set_crouching"):

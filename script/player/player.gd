@@ -22,7 +22,7 @@ var jumpscare_active := false
 
 
 @export var sensitivity := 0.12
-@export var FLASH_BY_DEFAULT : bool = false
+@export var FLASH_BY_DEFAULT : bool = true
 @onready var camera_mount: Node3D = $camera_mount
 @onready var camera: Camera3D = $camera_mount/Camera3D
 @onready var key_text: Label = $CanvasLayer/BoxContainer/KeyText
@@ -202,6 +202,7 @@ func _hide_from_first_person_camera(node: Node) -> void:
 
 func _set_flashlight_visible(visible: bool) -> void:
 	flashlight.visible = visible
+	flashlight_fill.visible = visible
 
 func _on_restart_button_pressed() -> void:
 	get_tree().reload_current_scene()

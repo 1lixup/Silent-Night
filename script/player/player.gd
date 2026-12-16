@@ -63,7 +63,7 @@ func _input(event: InputEvent) -> void:
 		if event.pressed:
 			# The original virtual joystick and HUD buttons handle their own touches.
 			# Reserve the upper/right play area exclusively for camera look.
-			if event.position.x > screen_size.x * 0.40 and event.position.y < screen_size.y * 0.66:
+			if event.position.x > screen_size.x * 0.40 and event.position.x < screen_size.x - 150.0 and event.position.y < screen_size.y * 0.68:
 				look_touch_index = event.index
 		else:
 			if event.index == look_touch_index:
@@ -173,7 +173,7 @@ func _handle_interaction() -> void:
 	if collider.has_method("interact"):
 		key_text.text = str(collider.call("get_interaction_prompt")) if collider.has_method("get_interaction_prompt") else "TOCÁ RECOGER / INTERACTUAR"
 		key_text.show()
-		if Input.is_action_just_pressed("interact") or interaction_tap:
+		if Input.is_action_just_pressed("interact"):
 			collider.interact()
 	else:
 		key_text.hide()

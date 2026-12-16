@@ -23,6 +23,7 @@ func _ready() -> void:
 	_build_room_partitions(SECOND_Y)
 	_build_stairs()
 	_build_signs()
+	call_deferred("_configure_school_navigation")
 
 func _material(color: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -101,3 +102,25 @@ func _add_sign(label_text: String, pos: Vector3) -> void:
 	label.modulate = Color(0.72, 0.74, 0.72)
 	label.outline_size = 6
 	add_child(label)
+
+func _configure_school_navigation() -> void:
+	# The old navigation mesh belonged to the abandoned house. Rebuild it
+	# from the collision geometry generated for this school instead.
+	var nav_region := get_parent() as NavigationRegion3D
+	if nav_region == null or nav_region.navigation_mesh == null:
+		push_warning("School navigation region was not found.")
+		return
+
+	var school_nav := nav_region.navigation_mesh.duplicate() as NavigationMesh
+	nav_region.navigation_mesh = school_nav
+	school_nav.geometry_root_node = NodePath("Abandoned_House")
+	school_nav.geometry_source_geometry_mode = 1
+	school_nav.geometry_parsed_geometry_type = 1
+	school_nav.geometry_collision_mask = 1
+	school_nav.agent_height = 1.8
+	school_nav.agent_radius = 0.25
+	school_nav.agent_max_climb = 0.4
+	school_nav.agent_max_slope = 45.0
+	school_nav.cell_size = 0.2
+	school_nav.cell_height = 0.1
+	nav_region.bake_navigation_mesh(false)

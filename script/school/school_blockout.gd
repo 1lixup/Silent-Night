@@ -29,6 +29,7 @@ func _ready() -> void:
 	_build_gym()
 	_build_stairs()
 	_build_signs()
+	_build_corridor_lighting()
 	call_deferred("_configure_school_navigation")
 
 func _material(color: Color) -> StandardMaterial3D:
@@ -198,3 +199,18 @@ func _configure_school_navigation() -> void:
 	school_nav.cell_size = 0.2
 	school_nav.cell_height = 0.1
 	nav_region.bake_navigation_mesh(false)
+
+
+func _build_corridor_lighting() -> void:
+	# Soft, warm ceiling lights make the school readable without removing its horror mood.
+	for level in [0.0, SECOND_Y]:
+		for z in [-12.0, -4.0, 4.0, 12.0]:
+			var lamp := OmniLight3D.new()
+			lamp.name = "Flickering corridor light"
+			lamp.position = Vector3(0.0, level + 2.75, z)
+			lamp.light_color = Color(0.78, 0.82, 0.76)
+			lamp.light_energy = 0.85
+			lamp.omni_range = 8.0
+			lamp.omni_attenuation = 1.6
+			lamp.shadow_enabled = false
+			add_child(lamp)

@@ -71,12 +71,11 @@ func _apply_look(relative_motion: Vector2) -> void:
 
 func _physics_process(delta: float) -> void:
 	fps_label.text = "FPS: %d" % Engine.get_frames_per_second()
-	_handle_interaction()
 
 	is_running = Input.is_action_pressed("run")
 	var speed := RUN_SPEED if is_running else WALKING_SPEED
 	
-	if not controls_enabled:
+	if not controls_enabled or _is_inventory_open():
 		velocity = Vector3.ZERO
 		return
 	_handle_interaction()
@@ -162,12 +161,17 @@ func _handle_interaction() -> void:
 		return
 
 	if collider.has_method("interact"):
+		key_text.text = "TOCÁ RECOGER PARA AGARRAR EL OBJETO"
 		key_text.show()
 		if Input.is_action_just_pressed("interact"):
 			collider.interact()
 	else:
 		key_text.hide()
 
+
+func _is_inventory_open() -> bool:
+	var inventory := get_tree().get_first_node_in_group("inventory_ui")
+	return inventory != null and inventory.visible
 
 func _play_movement_animation() -> void:
 	if is_running:

@@ -124,7 +124,14 @@ func _add_sign(label_text: String, pos: Vector3) -> void:
 
 
 func _prop(name: String, pos: Vector3, size: Vector3, mat: Material) -> void:
-	_box(self, name, pos, size, mat, false)
+	var visual := MeshInstance3D.new()
+	visual.name = name
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	visual.mesh = mesh
+	visual.material_override = mat
+	visual.position = pos
+	add_child(visual)
 
 func _build_classrooms(level: float) -> void:
 	var wood := _material(Color(0.30, 0.22, 0.15))

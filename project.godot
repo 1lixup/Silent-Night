@@ -19,6 +19,9 @@ config/version="0.1.22"
 run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://assets/icon/silent-night-icon.png"
+boot_splash/image="res://assets/icon/silent-night-splash.png"
+boot_splash/fullsize=true
+boot_splash/bg_color=Color(0.01, 0.01, 0.015, 1)
 
 [autoload]
 

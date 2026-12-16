@@ -7,6 +7,7 @@ const SLOT_SIZE := Vector2(68, 62)
 
 
 func _ready() -> void:
+	add_to_group("inventory_ui")
 	hide()
 	Inventory.changed.connect(update_inventory)
 	update_inventory()

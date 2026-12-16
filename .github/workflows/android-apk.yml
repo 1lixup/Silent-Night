@@ -23,16 +23,16 @@ jobs:
           use-dotnet: false
           include-templates: true
 
-      - name: Verify Godot
-        run: godot --version
-
-      - name: Prepare dark school photo app icon
+      - name: Prepare bundled Silent Night artwork and font
         run: |
           sudo apt-get update
-          sudo apt-get install -y imagemagick
-          mkdir -p assets/icon
-          curl -L --fail --silent --show-error "https://commons.wikimedia.org/wiki/Special:FilePath/Abandoned_School_(45542005632).jpg?width=1200" -o /tmp/school-icon-source.jpg
-          convert /tmp/school-icon-source.jpg -gravity center -crop 1:1 +repage -resize 512x512^ -extent 512x512 -brightness-contrast -35x-8 -font DejaVu-Sans-Bold -gravity south -pointsize 55 -fill '#eeeeeb' -annotate +0+94 'SILENT' -pointsize 58 -fill '#b20d19' -annotate +0+28 'NIGHT' assets/icon/silent-night-icon.png
+          sudo apt-get install -y imagemagick fonts-dejavu-core
+          mkdir -p assets/icon assets/menu assets/fonts
+          curl -L --fail --silent --show-error "https://commons.wikimedia.org/wiki/Special:FilePath/Abandoned_School_(45542005632).jpg?width=1600" -o /tmp/school-source.jpg
+          cp /usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf assets/fonts/DejaVuSansCondensed-Bold.ttf
+          convert /tmp/school-source.jpg -resize '1600x900^' -gravity center -extent 1600x900 -brightness-contrast -38x-5 assets/menu/school-background.jpg
+          convert /tmp/school-source.jpg -resize '512x512^' -gravity center -extent 512x512 -brightness-contrast -35x-8 -font DejaVu-Sans-Bold -gravity south -pointsize 55 -fill '#eeeeeb' -annotate +0+94 'SILENT' -pointsize 58 -fill '#b20d19' -annotate +0+28 'NIGHT' assets/icon/silent-night-icon.png
+          convert assets/menu/school-background.jpg -gravity center -font DejaVu-Sans-Bold -pointsize 112 -fill '#eeeeeb' -annotate +0-18 'SILENT' -pointsize 124 -fill '#b20d19' -annotate +0+112 'NIGHT' assets/icon/silent-night-splash.png
 
       - name: Import project resources
         run: godot --headless --editor --path . --quit

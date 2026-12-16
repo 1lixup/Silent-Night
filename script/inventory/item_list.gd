@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 const SLOT_COUNT := 12
-const SLOT_SIZE := Vector2(112, 92)
+const SLOT_SIZE := Vector2(68, 62)
 
 @onready var grid: GridContainer = $Root/InventoryPanel/Margin/VBox/Grid
 
@@ -48,7 +48,7 @@ func _create_item_slot(item: Dictionary) -> PanelContainer:
 
 	var icon := TextureRect.new()
 	icon.texture = item.get("icon")
-	icon.custom_minimum_size = Vector2(46, 46)
+	icon.custom_minimum_size = Vector2(28, 28)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	content.add_child(icon)

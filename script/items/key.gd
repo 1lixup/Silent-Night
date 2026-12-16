@@ -12,6 +12,9 @@ func _ready() -> void:
 	glow.shadow_enabled = false
 	add_child(glow)
 
+func get_interaction_prompt() -> String:
+	return "TOCÁ RECOGER PARA AGARRAR LA LLAVE"
+
 func interact() -> void:
 	Inventory.add_item("key", KEY_ICON)
 	queue_free()

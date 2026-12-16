@@ -31,6 +31,8 @@ func _ready() -> void:
 	_build_stairs()
 	_build_signs()
 	_build_corridor_lighting()
+	_spawn_school_stalker()
+	_build_hallway_details()
 	call_deferred("_configure_school_navigation")
 
 func _material(color: Color) -> StandardMaterial3D:
@@ -225,3 +227,21 @@ func _build_corridor_lighting() -> void:
 			lamp.omni_attenuation = 1.6
 			lamp.shadow_enabled = false
 			add_child(lamp)
+
+func _spawn_school_stalker() -> void:
+	var stalker := CharacterBody3D.new()
+	stalker.name = "The_Watcher"
+	stalker.set_script(load("res://script/enemy/school_stalker.gd"))
+	stalker.position = Vector3(0, 0.05, 12.0)
+	add_child(stalker)
+
+func _build_hallway_details() -> void:
+	var rust := _material(Color(0.12, 0.095, 0.075))
+	var plaster := _material(Color(0.19, 0.19, 0.18))
+	for level in [0.0, SECOND_Y]:
+		for z in [-14.0, -6.0, 2.0, 10.0, 16.0]:
+			_prop("Wall damage panel", Vector3(-4.25, level + 1.25, z), Vector3(0.045, 1.0, 1.1), plaster)
+			_prop("Wall damage panel", Vector3(4.25, level + 1.25, z), Vector3(0.045, 1.0, 1.1), plaster)
+		for z in [-10.0, -2.0, 6.0, 14.0]:
+			_prop("Old locker", Vector3(-10.9, level + 1.05, z), Vector3(0.75, 2.1, 0.65), rust)
+			_prop("Old locker", Vector3(10.9, level + 1.05, z), Vector3(0.75, 2.1, 0.65), rust)

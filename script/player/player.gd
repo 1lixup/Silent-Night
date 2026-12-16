@@ -57,8 +57,9 @@ func _input(event: InputEvent) -> void:
 		_apply_look(event.relative)
 	elif event is InputEventScreenDrag:
 		# Reserve the left side for the movement joystick; drag on the right to look.
-		var screen_width := get_viewport().get_visible_rect().size.x
-		if event.position.x >= screen_width * 0.38:
+		var screen_size := get_viewport().get_visible_rect().size
+		var on_action_buttons := event.position.x > screen_size.x - 130.0 and event.position.y > screen_size.y - 410.0
+		if event.position.x >= screen_size.x * 0.38 and not on_action_buttons:
 			_apply_look(event.relative)
 
 

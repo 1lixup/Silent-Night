@@ -162,7 +162,7 @@ func _handle_interaction() -> void:
 		return
 
 	if collider.has_method("interact"):
-		key_text.text = "TOCÁ RECOGER PARA AGARRAR EL OBJETO"
+		key_text.text = str(collider.call("get_interaction_prompt")) if collider.has_method("get_interaction_prompt") else "TOCÁ RECOGER / INTERACTUAR"
 		key_text.show()
 		if Input.is_action_just_pressed("interact"):
 			collider.interact()

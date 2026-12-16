@@ -1,7 +1,7 @@
 extends Control
 
 const SCHOOL_SCENE := "res://scenes/world.tscn"
-const PHOTO_URL := "https://commons.wikimedia.org/wiki/Special:Redirect/file/Abandoned%20School%20(45542005632).jpg"
+const PHOTO_URL := "https://commons.wikimedia.org/wiki/Special:FilePath/Abandoned_School_(45542005632).jpg?width=1600"
 const PHOTO_CACHE := "user://silent_night_menu.jpg"
 
 var background: TextureRect

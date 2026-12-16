@@ -33,7 +33,6 @@ func _ready() -> void:
 	_build_corridor_lighting()
 	_spawn_school_stalker()
 	_build_hallway_details()
-	call_deferred("_configure_school_navigation")
 
 func _material(color: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -190,28 +189,6 @@ func _build_gym() -> void:
 	_prop("Gym court center circle", Vector3(8.0, 4.025, 7.0), Vector3(3.0, 0.025, 0.08), line)
 	_prop("Gym hoop backboard", Vector3(8.0, 7.0, 13.6), Vector3(1.5, 0.9, 0.12), wood)
 	_prop("Gym hoop support", Vector3(8.0, 5.8, 13.8), Vector3(0.12, 2.4, 0.12), wood)
-
-func _configure_school_navigation() -> void:
-	# The old navigation mesh belonged to the abandoned house. Rebuild it
-	# from the collision geometry generated for this school instead.
-	var nav_region := get_parent() as NavigationRegion3D
-	if nav_region == null or nav_region.navigation_mesh == null:
-		push_warning("School navigation region was not found.")
-		return
-
-	var school_nav := nav_region.navigation_mesh.duplicate() as NavigationMesh
-	nav_region.navigation_mesh = school_nav
-	school_nav.geometry_root_node = NodePath("Abandoned_House")
-	school_nav.geometry_source_geometry_mode = 1
-	school_nav.geometry_parsed_geometry_type = 1
-	school_nav.geometry_collision_mask = 1
-	school_nav.agent_height = 1.8
-	school_nav.agent_radius = 0.25
-	school_nav.agent_max_climb = 0.4
-	school_nav.agent_max_slope = 45.0
-	school_nav.cell_size = 0.2
-	school_nav.cell_height = 0.1
-	nav_region.bake_navigation_mesh(false)
 
 
 func _build_corridor_lighting() -> void:

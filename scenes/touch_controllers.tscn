@@ -1,13 +1,16 @@
-[gd_scene load_steps=2 format=3 uid="uid://ca3fpngi8vwlk"]
+[gd_scene load_steps=3 format=3 uid="uid://ca3fpngi8vwlk"]
 
 [ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="1_j3kvq"]
+[ext_resource type="Script" path="res://script/player/mobile_hud.gd" id="2_hud"]
 
 [node name="TouchControllers" type="CanvasLayer"]
+script = ExtResource("2_hud")
 
 [node name="Virtual Joystick" parent="." instance=ExtResource("1_j3kvq")]
-offset_top = -150.0
-offset_bottom = 150.0
-scale = Vector2(0.5, 0.5)
+offset_top = -225.0
+offset_bottom = -12.0
+offset_right = 285.0
+scale = Vector2(0.82, 0.82)
 pressed_color = Color(0.7472141, 0.7045988, 0.9666229, 1)
 visibility_mode = 0
 action_left = "left"

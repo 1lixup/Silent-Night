@@ -1,19 +1,10 @@
 [gd_scene format=3 uid="uid://ddwjxf64t3pca"]
 
-[ext_resource type="Texture2D" uid="uid://pr2go6uq60pl" path="res://assets/sky/mud_road_puresky_4k.exr" id="1_71j4m"]
 [ext_resource type="PackedScene" uid="uid://bxtj03lwijts6" path="res://scenes/player.tscn" id="5_71j4m"]
 [ext_resource type="PackedScene" uid="uid://du3r3t22vlk2s" path="res://scenes/key.tscn" id="6_i7141"]
 [ext_resource type="PackedScene" uid="uid://ca3fpngi8vwlk" path="res://scenes/touch_controllers.tscn" id="6_qfnet"]
 [ext_resource type="PackedScene" uid="uid://c3hcwrq4gs03t" path="res://scenes/item_list.tscn" id="7_4mrxx"]
-[ext_resource type="PackedScene" uid="uid://bvrfbfh5lh5qv" path="res://scenes/enemy.tscn" id="7_7r4gi"]
 [ext_resource type="PackedScene" uid="uid://cda61aij20use" path="res://scenes/school.tscn" id="7_i7141"]
-
-[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_71j4m"]
-panorama = ExtResource("1_71j4m")
-energy_multiplier = 0.18
-
-[sub_resource type="Sky" id="Sky_qfnet"]
-sky_material = SubResource("PanoramaSkyMaterial_71j4m")
 
 [sub_resource type="Environment" id="Environment_i7141"]
 background_mode = 1
@@ -85,12 +76,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="map" type="Node3D" parent="NavigationRegion3D" unique_id=1812564313]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -93.71003, 0)
-
-[node name="enemy" parent="NavigationRegion3D" unique_id=1736707054 instance=ExtResource("7_7r4gi")]
-visible = false
-transform = Transform3D(0.175, 0, 0, 0, 0.175, 0, 0, 0, 0.175, 0, 0.25, 0.8)
-floor_max_angle = 1.7453293
-player_path = NodePath("../../Player")
 
 [node name="EnemyPatrolPoints" type="Node3D" parent="." unique_id=997512508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

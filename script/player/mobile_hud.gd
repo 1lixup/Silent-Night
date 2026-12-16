@@ -1,6 +1,9 @@
 extends CanvasLayer
 
 func _ready() -> void:
+	_add_objective_label()
+	Inventory.changed.connect(_update_objective)
+	_update_objective()
 	_add_action_button("RECOGER", "interact", -112, -270)
 	_add_action_button("CORRER", "run", -112, -342)
 	_add_action_button("LINTERNA", "flash", -112, -198)
@@ -44,3 +47,26 @@ func _add_inventory_button() -> void:
 			if inventory.visible:
 				inventory.update_inventory()
 	)
+
+func _add_objective_label() -> void:
+	var label := Label.new()
+	label.name = "Objective"
+	label.anchor_left = 0.5
+	label.anchor_right = 0.5
+	label.offset_left = -170.0
+	label.offset_right = 170.0
+	label.offset_top = 18.0
+	label.offset_bottom = 52.0
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 15)
+	label.add_theme_color_override("font_color", Color(0.88, 0.84, 0.75))
+	label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 1))
+	label.add_theme_constant_override("shadow_offset_x", 1)
+	label.add_theme_constant_override("shadow_offset_y", 2)
+	add_child(label)
+
+func _update_objective() -> void:
+	var label := get_node_or_null("Objective") as Label
+	if label == null:
+		return
+	label.text = "BUSCÁ LA LLAVE Y ENCONTRÁ LA SALIDA" if not Inventory.has_item("key") else "TENÉS LA LLAVE: BUSCÁ LA PUERTA PRINCIPAL"

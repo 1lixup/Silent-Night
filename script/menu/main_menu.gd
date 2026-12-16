@@ -27,7 +27,7 @@ func _build_menu() -> void:
 
 	var shade := ColorRect.new()
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.color = Color(0.008, 0.012, 0.022, 0.70)
+	shade.color = Color(0.002, 0.002, 0.004, 0.86)
 	add_child(shade)
 
 	var left_panel := MarginContainer.new()
@@ -46,7 +46,7 @@ func _build_menu() -> void:
 	menu_box.add_theme_constant_override("separation", 5 if compact else 10)
 	left_panel.add_child(menu_box)
 
-	menu_box.add_child(_label("UNA ESCUELA. UNA NOCHE. NINGUNA SALIDA.", 10 if compact else 12, Color(0.78, 0.80, 0.82)))
+	menu_box.add_child(_label("NO HAY NADIE QUE PUEDA ESCUCHARTE.", 10 if compact else 12, Color(0.78, 0.80, 0.82)))
 	var title := _label("SILENT\nNIGHT", 42 if compact else 58, Color(0.96, 0.96, 0.93))
 	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.95))
 	title.add_theme_constant_override("shadow_offset_x", 2)
@@ -64,7 +64,7 @@ func _build_menu() -> void:
 	_add_menu_button("OPCIONES", _show_options, compact)
 	_add_menu_button("CRÉDITOS", _show_credits, compact)
 	_add_menu_button("SALIR", _on_exit, compact)
-	menu_box.add_child(_label("CIRO NO DEBIÓ VOLVER.", 9 if compact else 11, Color(0.68, 0.69, 0.70)))
+	menu_box.add_child(_label("LA ESCUELA NUNCA ESTUVO VACÍA.", 9 if compact else 11, Color(0.68, 0.69, 0.70)))
 
 	options_box = VBoxContainer.new()
 	options_box.visible = false

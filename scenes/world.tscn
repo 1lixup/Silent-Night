@@ -16,11 +16,10 @@ energy_multiplier = 0.18
 sky_material = SubResource("PanoramaSkyMaterial_71j4m")
 
 [sub_resource type="Environment" id="Environment_i7141"]
-background_mode = 2
-background_energy_multiplier = 0.55
-sky = SubResource("Sky_qfnet")
-ambient_light_color = Color(0.09, 0.12, 0.18, 1)
-ambient_light_energy = 0.78
+background_mode = 1
+background_color = Color(0.006, 0.007, 0.009, 1)
+ambient_light_color = Color(0.12, 0.11, 0.10, 1)
+ambient_light_energy = 0.42
 reflected_light_source = 2
 fog_enabled = true
 fog_light_color = Color(0.08, 0.11, 0.16, 1)
@@ -57,7 +56,7 @@ shadow_enabled = true
 directional_shadow_max_distance = 55.0
 
 [node name="Player" parent="." unique_id=1287160351 instance=ExtResource("5_71j4m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -13.5)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.25, -13.5)
 collision_mask = 1
 
 [node name="Items" type="Node3D" parent="." unique_id=67392854]
@@ -88,6 +87,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -93.71003, 0)
 
 [node name="enemy" parent="NavigationRegion3D" unique_id=1736707054 instance=ExtResource("7_7r4gi")]
+visible = false
 transform = Transform3D(0.175, 0, 0, 0, 0.175, 0, 0, 0, 0.175, 0, 0.25, 0.8)
 floor_max_angle = 1.7453293
 player_path = NodePath("../../Player")

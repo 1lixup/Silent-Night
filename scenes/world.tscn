@@ -9,8 +9,8 @@
 [sub_resource type="Environment" id="Environment_i7141"]
 background_mode = 1
 background_color = Color(0.006, 0.007, 0.009, 1)
-ambient_light_color = Color(0.12, 0.11, 0.10, 1)
-ambient_light_energy = 0.42
+ambient_light_color = Color(0.30, 0.29, 0.27, 1)
+ambient_light_energy = 0.78
 reflected_light_source = 2
 fog_enabled = true
 fog_light_color = Color(0.045, 0.04, 0.035, 1)
@@ -41,7 +41,7 @@ environment = SubResource("Environment_i7141")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment/WorldEnvironment" unique_id=659421510]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 light_color = Color(0.62, 0.56, 0.48, 1)
-light_energy = 0.24
+light_energy = 0.62
 light_bake_mode = 1
 shadow_enabled = true
 directional_shadow_max_distance = 55.0

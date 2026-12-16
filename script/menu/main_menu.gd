@@ -39,9 +39,11 @@ func _build_menu() -> void:
 	left_panel.add_theme_constant_override("margin_bottom", 12)
 	add_child(left_panel)
 
+	var viewport_size := get_viewport_rect().size
+	left_panel.anchor_right = 0.88 if viewport_size.x < 700.0 else 0.52
 	menu_box = VBoxContainer.new()
 	menu_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	menu_box.add_theme_constant_override("separation", 13)
+	menu_box.add_theme_constant_override("separation", 8 if viewport_size.y < 500.0 else 13)
 	left_panel.add_child(menu_box)
 
 	var eyebrow := Label.new()
@@ -52,7 +54,7 @@ func _build_menu() -> void:
 
 	var title := Label.new()
 	title.text = "SILENT\nNIGHT"
-	title.add_theme_font_size_override("font_size", 56)
+	title.add_theme_font_size_override("font_size", 42 if viewport_size.y < 500.0 else 56)
 	title.add_theme_color_override("font_color", Color(0.96, 0.96, 0.93))
 	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	title.add_theme_constant_override("shadow_offset_x", 2)
@@ -66,7 +68,7 @@ func _build_menu() -> void:
 
 	_add_menu_button("JUGAR", _on_play)
 	continue_button = _add_menu_button("CONTINUAR", _on_continue)
-	continue_button.disabled = not FileAccess.file_exists("user://savegame.cfg")
+	continue_button.disabled = true # Se habilitará cuando exista un sistema de guardado real.
 	_add_menu_button("OPCIONES", _show_options)
 	_add_menu_button("CRÉDITOS", _show_credits)
 	_add_menu_button("SALIR", _on_exit)
@@ -130,7 +132,7 @@ func _add_menu_button(caption: String, action: Callable) -> Button:
 func _make_button(caption: String) -> Button:
 	var button := Button.new()
 	button.text = caption
-	button.custom_minimum_size = Vector2(230, 48)
+	button.custom_minimum_size = Vector2(210, 40 if get_viewport_rect().size.y < 500.0 else 48)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.add_theme_font_size_override("font_size", 17)

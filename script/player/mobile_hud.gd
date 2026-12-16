@@ -51,6 +51,7 @@ func _add_inventory_button() -> void:
 func _add_objective_label() -> void:
 	var label := Label.new()
 	label.name = "Objective"
+	label.add_to_group("game_objective")
 	label.anchor_left = 0.5
 	label.anchor_right = 0.5
 	label.offset_left = -170.0

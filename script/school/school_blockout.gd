@@ -231,7 +231,7 @@ func _build_corridor_lighting() -> void:
 			lamp.name = "Flickering corridor light"
 			lamp.position = Vector3(0.0, level + 2.75, z)
 			lamp.light_color = Color(0.78, 0.82, 0.76)
-			lamp.light_energy = 0.48
+			lamp.light_energy = 0.85
 			lamp.omni_range = 7.0
 			lamp.omni_attenuation = 1.6
 			lamp.shadow_enabled = false

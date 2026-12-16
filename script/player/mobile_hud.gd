@@ -2,6 +2,7 @@ extends CanvasLayer
 
 func _ready() -> void:
 	_add_action_button("RECOGER", "interact", -112, -270)
+	_add_action_button("CORRER", "run", -112, -342)
 	_add_action_button("LINTERNA", "flash", -112, -198)
 	_add_inventory_button()
 

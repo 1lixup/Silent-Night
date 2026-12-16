@@ -10,13 +10,13 @@ var body_mesh: MeshInstance3D
 func _ready() -> void:
 	add_to_group("school_stalker")
 	_build_creature()
-	var player := get_tree().get_first_node_in_group("player")
+	var player: Node = get_tree().get_first_node_in_group("player")
 	if player is Node3D:
 		target = player
 
 func _physics_process(delta: float) -> void:
 	if target == null or not is_instance_valid(target):
-		var found := get_tree().get_first_node_in_group("player")
+		var found: Node = get_tree().get_first_node_in_group("player")
 		if found is Node3D:
 			target = found
 		return

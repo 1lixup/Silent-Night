@@ -37,6 +37,7 @@ var look_pitch := 0.0
 
 
 func _ready() -> void:
+	add_to_group("player")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	base_camera_position = camera_mount.position
 	camera.near = 0.05

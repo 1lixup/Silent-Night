@@ -7,17 +7,19 @@ Juego de terror 3D en primera persona para Android. El protagonista es Ciro y la
 - Proyecto Godot 4.7 con renderizador GL Compatibility.
 - Se conserva la base original de juego en primera persona, inventario, linterna, enemigo y controles táctiles.
 - La escena principal ahora instancia `scenes/school.tscn` en lugar de la casa abandonada.
-- `script/school/school_blockout.gd` genera un primer bloque de escuela de dos niveles con pasillo central, divisiones de aulas, sectores de administración/servicios, escalera y carteles.
-- La navegación ahora se vuelve a hornear en tiempo de ejecución a partir de las colisiones de la escuela, en lugar de reutilizar la malla de la casa abandonada. Esta integración todavía necesita validación dentro de Godot.
-- Esta es una primera maqueta geométrica: todavía faltan mobiliario, puertas funcionales, acertijos, sótano detallado e iluminación.
+- `script/school/school_blockout.gd` genera una escuela de dos niveles con pasillo central, aulas, dirección, comedor, baños, gimnasio, escalera y carteles.
+- Las aulas incluyen pizarrones, bancos y escritorios; dirección tiene mobiliario de oficina; el comedor tiene mesas y bancos; los baños y el gimnasio tienen elementos básicos.
+- El mobiliario es principalmente visual y usa geometría simple para mantener bajo el costo gráfico en Android.
+- La navegación se vuelve a hornear en tiempo de ejecución a partir de las colisiones de la escuela, en lugar de reutilizar la malla de la casa abandonada. Esta integración todavía necesita validación dentro de Godot.
+- Esta sigue siendo una maqueta: faltan puertas funcionales, acertijos, sótano detallado, patio cerrado e iluminación definitiva.
 
 ## Próximos pasos
 
 1. Ajustar altura y punto de aparición del jugador a la planta baja.
 2. Probar el horneado de navegación y ajustar el patrullaje del enemigo dentro de la escuela.
-3. Crear aulas, dirección, baños, comedor, gimnasio, patio cerrado y sótano con identidad visual propia.
-4. Añadir puertas, llaves, pistas y acertijos conectados a la historia.
-5. Revisar controles táctiles y rendimiento en Android antes de generar un APK.
+3. Completar el patio cerrado y construir el sótano con identidad visual propia.
+4. Añadir puertas, llaves, escondites, pistas y acertijos conectados a la historia.
+5. Revisar controles táctiles, navegación y rendimiento en Android antes de generar un APK.
 
 ## Base técnica y créditos
 

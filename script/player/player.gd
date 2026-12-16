@@ -179,8 +179,6 @@ func _handle_interaction() -> void:
 		key_text.hide()
 
 
-	interaction_tap = false
-
 func _is_inventory_open() -> bool:
 	var inventory := get_tree().get_first_node_in_group("inventory_ui") as CanvasLayer
 	return inventory != null and inventory.visible

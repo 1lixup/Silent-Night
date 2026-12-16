@@ -18,6 +18,7 @@ func _ready() -> void:
 	_build_floor(Vector3(0, SECOND_Y, 0), FLOOR_SIZE)
 	_build_ceilings()
 	_build_outer_shell()
+	_build_locked_exit_door()
 	_build_corridor_walls(0.0)
 	_build_corridor_walls(SECOND_Y)
 	_build_room_partitions(0.0)
@@ -77,9 +78,31 @@ func _wall(pos: Vector3, size: Vector3) -> void:
 func _build_outer_shell() -> void:
 	for y in [1.4, SECOND_Y + 1.4]:
 		_wall(Vector3(0, y, -18), Vector3(24, 3.2, 0.35))
-		_wall(Vector3(0, y, 18), Vector3(24, 3.2, 0.35))
+		if is_equal_approx(y, 1.4):
+			_wall(Vector3(-6.5, y, 18), Vector3(11, 3.2, 0.35))
+			_wall(Vector3(6.5, y, 18), Vector3(11, 3.2, 0.35))
+		else:
+			_wall(Vector3(0, y, 18), Vector3(24, 3.2, 0.35))
 		_wall(Vector3(-12, y, 0), Vector3(0.35, 3.2, 36))
 		_wall(Vector3(12, y, 0), Vector3(0.35, 3.2, 36))
+
+func _build_locked_exit_door() -> void:
+	var door := StaticBody3D.new()
+	door.name = "Locked_Main_Exit"
+	door.position = Vector3(0, 1.4, 17.78)
+	door.set_script(load("res://script/items/locked_school_door.gd"))
+	add_child(door)
+	var mesh_instance := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(1.8, 2.8, 0.16)
+	mesh_instance.mesh = mesh
+	mesh_instance.material_override = _material(Color(0.12, 0.075, 0.055))
+	door.add_child(mesh_instance)
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(1.8, 2.8, 0.2)
+	shape.shape = box
+	door.add_child(shape)
 
 func _build_corridor_walls(level: float) -> void:
 	var y := level + 1.4

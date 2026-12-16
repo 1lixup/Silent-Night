@@ -41,11 +41,11 @@ func _add_action_button(caption: String, action_name: String, left: float, top: 
 func _add_inventory_button() -> void:
 	var button := _make_button("MOCHILA", -124.0)
 	button.pressed.connect(func():
-		var inventory := get_tree().get_first_node_in_group("inventory_ui")
+		var inventory := get_tree().get_first_node_in_group("inventory_ui") as CanvasLayer
 		if inventory != null:
 			inventory.visible = not inventory.visible
 			if inventory.visible:
-				inventory.update_inventory()
+				inventory.call("update_inventory")
 	)
 
 func _add_objective_label() -> void:
